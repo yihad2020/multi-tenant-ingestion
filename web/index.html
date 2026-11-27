@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingestion Pipeline</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><div><h1>Ingestion Pipeline</h1><p>Source monitoring</p></div><a href="https://github.com/yihad2020/multi-tenant-ingestion">Source code</a></header>
+<main><section class="top"><div><h2>Pipeline overview</h2><p id="updated">Read-only local operations view</p></div><div class="controls"><label>Tenant<select id="tenant"></select></label><button id="refresh">Refresh</button></div></section>
+<p id="message" role="status"></p>
+<div id="dashboard" hidden>
+<section class="metrics" id="metrics"></section>
+<div class="columns"><section class="panel"><div class="heading"><h3>Source coverage</h3><span id="coverage"></span></div><div id="sources" class="content"></div></section><section class="panel"><div class="heading"><h3>Stored records</h3><span>By source</span></div><div id="records" class="content"></div></section></div>
+<section class="panel"><div class="heading"><h3>Expected batches</h3><div class="filters"><select id="source" aria-label="Filter source"><option value="">All sources</option><option>orders</option><option>email_events</option><option>ad_spend</option></select><select id="status" aria-label="Filter status"><option value="">All statuses</option><option>completed</option><option>missing</option><option>pending</option><option>failed</option><option>running</option></select></div></div><div class="scroll"><table><thead><tr><th>Source</th><th>Batch</th><th>Coverage (UTC)</th><th>Status</th><th>Attempts</th><th>Seen</th><th>Inserted</th><th>Skipped</th></tr></thead><tbody id="batches"></tbody></table></div></section>
+<section class="panel"><div class="heading"><h3>Daily reports</h3><select id="report" aria-label="Report type"><option value="orders">Orders</option><option value="email">Email events</option><option value="spend">Ad spend</option></select></div><div class="scroll"><table><thead id="report-head"></thead><tbody id="report-rows"></tbody></table></div><p class="note">Up to 500 most recent groups. Order revenue is reported in its original currency.</p></section>
+</div></main></body></html>

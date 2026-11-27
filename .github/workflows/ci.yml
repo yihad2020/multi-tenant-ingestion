@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: cp .env.example .env
+      - run: docker compose up -d --wait
+      - run: npm run migrate
+      - run: npm run sync
+      - run: npm run ingest
+      - run: npm run verify:tenant
+      - run: npm run verify:replay
+      - run: |
+          npm run dashboard > /tmp/pipeline-dashboard.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/api/dashboard?tenant=northwind > /tmp/northwind.json; then break; fi
+            sleep 1
+          done
+          node -e 'const d=require("/tmp/northwind.json"); if(d.tenant.id!=="northwind" || d.batches.length!==15) process.exit(1)'
+      - if: always()
+        run: docker compose down -v
