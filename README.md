@@ -1,5 +1,22 @@
 # Multi-Tenant Ingestion Pipeline
 
+> **Engineering portfolio | Backend & data infrastructure**
+>
+> A configuration-driven ingestion pipeline for multiple tenants, with transactional writes, replay safety, schema normalization and database-enforced isolation.
+
+## At a glance
+
+| Fixture scenario | Documented result |
+| --- | --- |
+| Expected source batches | 30 |
+| Completed / missing | 29 / 1 |
+| Input / inserted records | 4,498 / 4,484 |
+| Overlapping records skipped | 14 |
+
+These are the expected results for the supplied assessment fixtures, not production traffic metrics.
+
+**Start here:** [Setup and verification](#installation--clean-checkout) · [Ingestion runner](src/ingestion/runner.ts) · [Design trade-offs](TRADEOFFS.md)
+
 A TypeScript/PostgreSQL ingestion service for storefront orders, email events,
 and ad spend across multiple tenants.
 
