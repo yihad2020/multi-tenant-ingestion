@@ -20,6 +20,18 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
 
 Open http://127.0.0.1:8080. The read-only dashboard displays tenant-specific batch coverage, missing files, run counters, raw-record totals and daily reports. It queries PostgreSQL rather than displaying hardcoded fixture results.
 
+## Troubleshooting
+
+If port 8080 is unavailable or Windows returns `EACCES`, start the dashboard on another port:
+
+```bash
+DASHBOARD_PORT=3005 npm run dashboard
+```
+
+Open http://127.0.0.1:3005. In PowerShell, use `$env:DASHBOARD_PORT = "3005"; npm run dashboard` instead. To persist the setting, add `DASHBOARD_PORT=3005` to `.env`.
+
+If Docker reports that port 5433 is already allocated, check the existing container with `docker ps --filter publish=5433`. If it is the intended PostgreSQL instance and the configured connection works, reuse it rather than creating another container. Do not delete existing database volumes.
+
 ## Sample results
 
 | Metric | Expected |
